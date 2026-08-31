@@ -1,0 +1,33 @@
+{
+    "name": "'stremio-themes",
+    "version": "0.1.0",
+    "description": "Themes for Stremio",
+    "keywords": [],
+    "author": "Stremio",
+    "license": "GPL-3.0-only",
+    "type": "module",
+    "scripts": {
+        "build": "node ./scripts/build.ts",
+        "build:web": "pnpm build --web && pnpm -r build",
+        "build:android": "pnpm build --android && cd packages/android && ./gradlew publishToMavenLocal",
+        "lint": "node ./scripts/lint.ts"
+    },
+    "engines": {
+        "node": ">=24"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "^11.7.0",
+            "onFail": "download"
+        }
+    },
+    "devDependencies": {
+        "@types/command-line-args": "^5.2.3",
+        "@types/node": "^24",
+        "change-case": "^5.4.4",
+        "color": "^5.0.3",
+        "command-line-args": "^6.0.2",
+        "yaml": "^2.9.0"
+    }
+}

@@ -1,0 +1,1 @@
+type YAML = Record<string, any>;

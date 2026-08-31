@@ -1,0 +1,31 @@
+manifest:
+  id: blueberry
+  name: Blueberry
+  scheme: dark
+
+variables:
+  background_color_primary: rgb(12, 11, 17)
+  background_color_secondary: rgb(26, 23, 62)
+
+  foreground_color_primary: rgba(255, 255, 255, 0.9)
+  foreground_color_secondary: rgb(202, 196, 208)
+
+  surface_background_color: rgba(255, 255, 255, 0.05)
+  overlay_background_color: rgba(8, 8, 23, 0.65)
+
+  modal_background_color: rgb(15, 13, 32)
+  modal_backdrop_color: rgba(17, 16, 24, 0.8)
+
+  drop_shadow_color: rgb(15, 13, 32)
+
+  accent_background_color: rgb(123, 91, 245)
+  accent_foreground_color: rgba(255, 255, 255, 0.9)
+
+  action_background_color: rgb(34, 179, 101)
+  action_foreground_color: rgba(255, 255, 255, 0.9)
+
+  notice_color: rgb(246, 199, 0)
+
+  success_color: rgb(34, 179, 101)
+  warning_color: rgb(220, 151, 24)
+  danger_color: rgb(220, 38, 38)

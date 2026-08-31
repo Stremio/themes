@@ -1,0 +1,31 @@
+manifest:
+  id: string
+  name: string
+  scheme: string
+
+variables:
+  background_color_primary: color
+  background_color_secondary: color
+
+  foreground_color_primary: color
+  foreground_color_secondary: color
+
+  surface_background_color: color
+  overlay_background_color: color
+
+  modal_background_color: color
+  modal_backdrop_color: color
+
+  drop_shadow_color: color
+
+  accent_background_color: color
+  accent_foreground_color: color
+
+  action_background_color: color
+  action_foreground_color: color
+
+  notice_color: color
+
+  success_color: color
+  warning_color: color
+  danger_color: color

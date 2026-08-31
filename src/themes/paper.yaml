@@ -1,0 +1,31 @@
+manifest:
+  id: paper
+  name: Paper
+  scheme: light
+
+variables:
+  background_color_primary: rgb(189, 189, 189)
+  background_color_secondary: rgb(247, 244, 244)
+
+  foreground_color_primary: rgb(22, 22, 22)
+  foreground_color_secondary: rgb(35, 35, 35)
+
+  surface_background_color: rgba(0, 0, 0, 0.05)
+  overlay_background_color: rgba(255, 255, 255, 0.48)
+
+  modal_background_color: rgb(232, 232, 232)
+  modal_backdrop_color: rgba(39, 39, 39, 0.36)
+
+  drop_shadow_color: rgba(0, 0, 0, 0.1)
+
+  accent_background_color: rgb(123, 91, 245)
+  accent_foreground_color: rgb(247, 244, 244)
+
+  action_background_color: rgb(79, 211, 112)
+  action_foreground_color: rgb(247, 244, 244)
+
+  notice_color: rgb(246, 199, 0)
+  
+  success_color: rgb(44, 220, 38)
+  warning_color: rgb(247, 178, 47)
+  danger_color: rgb(220, 38, 38)

@@ -1,0 +1,27 @@
+{
+    "name": "@stremio/themes",
+    "version": "0.1.0",
+    "description": "Themes for Stremio",
+    "keywords": [],
+    "author": "Stremio",
+    "license": "GPL-3.0-only",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        "require": "./dist/index.cjs",
+        "import": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsup"
+    },
+    "devDependencies": {
+        "@swc/core": "^1.16.1",
+        "tsup": "^8.5.1",
+        "typescript": "^6.0.3"
+    }
+}
