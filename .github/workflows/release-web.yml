@@ -1,0 +1,43 @@
+name: Release Web
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Setup
+      uses: ./.github/actions/setup
+    
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        registry-url: 'https://npm.pkg.github.com'
+        scope: '@stremio'
+
+    - name: Build Web
+      run: pnpm build:web
+
+    - name: Publish
+      run: cd packages/web && npm publish
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Upload build artifacts
+      uses: svenstaro/upload-release-action@v2
+      with:
+        repo_token: ${{ secrets.GITHUB_TOKEN }}
+        file: "packages/web/*.tgz"
+        tag: ${{ github.ref }}
+        overwrite: true
+        file_glob: true

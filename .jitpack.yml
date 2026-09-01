@@ -1,0 +1,11 @@
+env:
+  OWNER: 'Stremio'
+  REPO: 'themes'
+
+install:
+  - wget -O jq https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-linux64
+  - chmod +x jq
+  - curl -H "Authorization:token ${GITHUB_TOKEN}" https://api.github.com/repos/${OWNER}/${REPO}/releases/tags/${VERSION} | ./jq -r '.assets[].url' | while read url; do curl -LJO -H "Authorization:token ${GITHUB_TOKEN}" -H "Accept:application/octet-stream" "$url"; done
+  - mkdir -p ~/.m2/repository/com/github/${OWNER} build
+  - tar -C ~/.m2/repository/com/github/${OWNER} -xvzf themes.tar.gz
+  - tar -C build -xvzf build.tar.gz

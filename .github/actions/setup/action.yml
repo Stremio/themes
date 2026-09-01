@@ -1,0 +1,31 @@
+name: Setup
+
+inputs:
+  android:
+    default: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm
+      uses: pnpm/setup@v1
+      with:
+        version: 11
+        runtime: node@24
+        cache: true
+
+    - name: Setup Java
+      if: ${{ inputs.android == true }}
+      uses: actions/setup-java@v6
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Setup Android SDK
+      if: ${{ inputs.android == true }}
+      uses: android-actions/setup-android@v4
+
+    - name: Install dependencies
+      run: pnpm ci
+      shell: bash

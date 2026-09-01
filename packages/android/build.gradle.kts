@@ -42,7 +42,7 @@ afterEvaluate {
                 from(components["release"])
 
                 groupId = "com.github.Stremio"
-                artifactId = "stremio-themes"
+                artifactId = "themes"
                 version = "0.1.0"
             }
         }
