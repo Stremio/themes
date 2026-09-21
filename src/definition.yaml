@@ -25,6 +25,7 @@ variables:
   action_foreground_color: color
 
   notice_color: color
+  filters_color: color
 
   success_color: color
   warning_color: color

@@ -25,6 +25,7 @@ variables:
   action_foreground_color: rgb(249, 249, 249)
 
   notice_color: rgb(246, 199, 0)
+  filters_color: rgb(18 69 166)
 
   success_color: rgb(138, 220, 38)
   warning_color: rgb(209, 137, 38)
