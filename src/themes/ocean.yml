@@ -1,0 +1,32 @@
+manifest:
+  id: ocean
+  name: Ocean
+  scheme: dark
+
+variables:
+  background_color_primary: rgb(24 31 34)
+  background_color_secondary: rgb(27 58 97)
+
+  foreground_color_primary: rgb(249, 249, 249)
+  foreground_color_secondary: rgb(202, 196, 208)
+
+  surface_background_color: rgb(140 174 173 / 10%)
+  overlay_background_color: rgba(0, 0, 0, 0.45)
+
+  modal_background_color: rgb(12, 11, 17)
+  modal_backdrop_color: rgba(29, 27, 37, 0.8)
+
+  drop_shadow_color: rgba(255, 255, 255, 0.1)
+
+  accent_background_color: rgb(91 127 245)
+  accent_foreground_color: rgb(249, 249, 249)
+
+  action_background_color: rgb(52 150 153)
+  action_foreground_color: rgb(249, 249, 249)
+
+  notice_color: rgb(246, 199, 0)
+  filters_color: rgb(91 127 245)
+
+  success_color: rgb(138, 220, 38)
+  warning_color: rgb(209, 137, 38)
+  danger_color: rgb(220, 38, 38)
