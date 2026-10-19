@@ -1,6 +1,6 @@
 manifest:
-  id: cactus
-  name: Cactus
+  id: plant
+  name: Plant
   scheme: dark
 
 variables:
