@@ -4,7 +4,7 @@ manifest:
   scheme: dark
 
 variables:
-  background_color_primary: rgb(3 20 41)
+  background_color_primary: rgb(4 14 28)
   background_color_secondary: rgb(30 50 75)
 
   foreground_color_primary: rgb(249, 249, 249)
