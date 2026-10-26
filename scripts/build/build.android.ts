@@ -17,14 +17,14 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
             .join('\n');
 
         const exports = themes
-            .map((theme) => `"${theme.manifest.id}" to Pair("${theme.manifest.name}", { ${theme.manifest.name}() }) `);
+            .map((theme) => `"${theme.manifest.id}" to Pair("${theme.manifest.name}", ${theme.manifest.name}()) `);
 
         const file = `
             package com.stremio.themes
 
             ${imports}
 
-            val THEMES: Map<String, Pair<String, () -> Theme>> = mapOf(
+            val THEMES: Map<String, Pair<String, Theme>> = mapOf(
             ${exports}
             )
         `;

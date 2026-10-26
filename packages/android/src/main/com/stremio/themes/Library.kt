@@ -10,21 +10,17 @@ import com.stremio.themes.themes.Night
 val DEFAULT: Theme = Night()
 
 class ThemeManager {
-    private val cache = mutableMapOf<String, Theme>()
-    
     var selected: Theme by mutableStateOf(DEFAULT)
         private set
 
-    val list: List<Pair<String, String>> =
-        THEMES.map { (key, value) -> key to value.first }
+    val list: List<Theme> = THEMES
+        .map { (key, value) -> value.second }
+        .sortedBy { it.scheme }
 
     fun switch(id: String) {
         if (id !in THEMES) return
-        selected = resolve(id)
+        selected = THEMES.getValue(id).second
     }
-
-    private fun resolve(id: String): Theme =
-        cache.getOrPut(id) { THEMES.getValue(id).second.invoke() }
 }
 
 val LocalThemeManager = staticCompositionLocalOf { ThemeManager() }
