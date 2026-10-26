@@ -28,6 +28,9 @@ jobs:
     - name: Build Web
       run: pnpm build:web
 
+    - name: Pack
+      run: cd packages/web && npm pack
+
     - name: Publish
       run: cd packages/web && npm publish
       env:
