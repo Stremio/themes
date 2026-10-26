@@ -6,7 +6,7 @@
     "license": "GPL-3.0-only",
     "type": "module",
     "scripts": {
-        "build": "node ./scripts/build.ts",
+        "build": "node ./scripts/build/index.ts",
         "build:web": "pnpm build --web && pnpm -r build",
         "build:android": "pnpm build --android && cd packages/android && ./gradlew publishToMavenLocal",
         "lint": "node ./scripts/lint.ts"
