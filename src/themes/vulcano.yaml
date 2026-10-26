@@ -1,0 +1,32 @@
+manifest:
+  id: vulcano
+  name: Vulcano
+  scheme: dark
+
+variables:
+  background_color_primary: rgb(8 3 2)
+  background_color_secondary: rgb(32 8 8)
+
+  foreground_color_primary: rgb(249, 249, 249)
+  foreground_color_secondary: rgb(202, 196, 208)
+
+  surface_background_color: rgba(174, 174, 174, 0.1)
+  overlay_background_color: rgba(0, 0, 0, 0.45)
+
+  modal_background_color: rgb(12, 11, 17)
+  modal_backdrop_color: rgba(29, 27, 37, 0.8)
+
+  drop_shadow_color: rgba(255, 255, 255, 0.1)
+
+  accent_background_color: rgb(187 61 36)
+  accent_foreground_color: rgb(249, 249, 249)
+
+  action_background_color: rgb(155 66 49)
+  action_foreground_color: rgb(249, 249, 249)
+
+  notice_color: rgb(246, 199, 0)
+  filters_color: rgb(172 59 42)
+
+  success_color: rgb(207, 226, 109)
+  warning_color: rgb(242, 165, 59)
+  danger_color: rgb(233, 88, 88)
