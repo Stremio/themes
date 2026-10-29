@@ -16,7 +16,7 @@ variables:
   modal_background_color: rgb(14, 5, 5)
   modal_backdrop_color: rgba(6, 5, 5, 0.8)
 
-  drop_shadow_color: rgba(187, 61, 36, 0.1)
+  drop_shadow_color: rgba(27, 5, 0, 0.9)
 
   accent_background_color: rgb(187 61 36)
   accent_foreground_color: rgb(249, 249, 249)
