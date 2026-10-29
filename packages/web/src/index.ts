@@ -39,6 +39,7 @@ const set = (id: string = DEFAULT) => {
 };
 
 export {
+    DEFAULT,
     init,
     list,
     set,
