@@ -13,8 +13,8 @@ variables:
   surface_background_color: rgba(174, 174, 174, 0.1)
   overlay_background_color: rgba(0, 0, 0, 0.45)
 
-  modal_background_color: rgb(10, 11, 0)
-  modal_backdrop_color: rgba(5, 6, 5, 0.8)
+  modal_background_color: rgb(21, 23, 19)
+  modal_backdrop_color: rgba(2, 3, 2, 0.6)
 
   drop_shadow_color: rgba(17, 20, 0, 0.9)
 
