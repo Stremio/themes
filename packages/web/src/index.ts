@@ -41,12 +41,13 @@ const createThemeManager = (platform: Platform) => {
         const theme = THEMES.find(({ manifest }) => manifest.id === id);
         if (!theme) return;
 
-        const existing = document.getElementById(STYLESHEET_ID);
-        if (existing instanceof HTMLStyleElement) return existing;
+        let style = document.getElementById(STYLESHEET_ID);
+        if (!(style instanceof HTMLStyleElement)) {
+            style = document.createElement('style');
+            style.id = STYLESHEET_ID;
+            document.head.appendChild(style);
+        }
 
-        const style = document.createElement('style');
-        style.id = STYLESHEET_ID;
-        document.head.appendChild(style);
         style.textContent = toCSS(theme);
     };
 
