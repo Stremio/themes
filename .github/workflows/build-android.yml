@@ -8,6 +8,7 @@ on:
       - 'packages/web/**'
       - 'scripts/build/build.web.ts'
       - '.github/workflows/*-web.yml'
+      - '.github/workflows/release-*.yml'
       - '**.md'
 
 jobs:

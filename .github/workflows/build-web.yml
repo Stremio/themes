@@ -8,6 +8,7 @@ on:
       - 'packages/android/**'
       - 'scripts/build/build.android.ts'
       - '.github/workflows/*-android.yml'
+      - '.github/workflows/release-*.yml'
       - '**.md'
 
 jobs:
