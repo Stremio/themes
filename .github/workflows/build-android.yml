@@ -1,9 +1,14 @@
-name: Build
+name: Build Android
 
 on:
   push:
     branches: '**'
     tags-ignore: '**'
+    paths-ignore:
+      - 'packages/web/**'
+      - 'scripts/build/build.web.ts'
+      - '.github/workflows/*-web.yml'
+      - '**.md'
 
 jobs:
   build:
@@ -17,9 +22,6 @@ jobs:
 
       - name: Lint
         run: pnpm lint
-
-      - name: Build Web
-        run: pnpm build:web
 
       - name: Build Android
         run: pnpm build:android

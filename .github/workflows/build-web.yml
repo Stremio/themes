@@ -1,0 +1,29 @@
+name: Build Web
+
+on:
+  push:
+    branches: '**'
+    tags-ignore: '**'
+    paths-ignore:
+      - 'packages/android/**'
+      - 'scripts/build/build.android.ts'
+      - '.github/workflows/*-android.yml'
+      - '**.md'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+        with:
+          android: false
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build Web
+        run: pnpm build:web
