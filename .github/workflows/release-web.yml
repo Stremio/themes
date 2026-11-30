@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write
-  packages: write
+  id-token: write
 
 jobs:
   publish:
@@ -23,8 +23,7 @@ jobs:
       uses: actions/setup-node@v7
       with:
         node-version: 24
-        registry-url: 'https://npm.pkg.github.com'
-        scope: '@stremio'
+        registry-url: 'https://registry.npmjs.org'
 
     - name: Build Web
       run: pnpm build:web
@@ -33,9 +32,7 @@ jobs:
       run: cd packages/web && npm pack
 
     - name: Publish
-      run: cd packages/web && npm publish
-      env:
-        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: cd packages/web && npm publish --access public
 
     - name: Upload build artifacts
       uses: svenstaro/upload-release-action@v2

@@ -5,6 +5,11 @@
     "keywords": [],
     "author": "Stremio",
     "license": "GPL-3.0-only",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Stremio/themes.git",
+        "directory": "packages/web"
+    },
     "type": "module",
     "main": "./dist/index.cjs",
     "module": "./dist/index.js",
@@ -23,9 +28,6 @@
         "@swc/core": "^1.16.1",
         "tsup": "^8.5.1",
         "typescript": "^6.0.3"
-    },
-    "publishConfig": {
-        "@stremio:registry": "https://npm.pkg.github.com"
     },
     "files":  [
         "package.json",
