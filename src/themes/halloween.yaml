@@ -1,0 +1,68 @@
+manifest:
+  id: halloween
+  name: Halloween
+  scheme: dark
+
+availability:
+  from: '10-15'
+  until: '11-02'
+
+variables:
+  background_color_primary: rgb(16, 12, 30)
+  background_color_secondary: rgb(37, 25, 55)
+
+  foreground_color_primary: &moonlight rgb(255, 248, 239)
+  foreground_color_secondary: rgb(209, 195, 228)
+
+  surface_background_color: rgba(224, 206, 255, 0.09)
+  overlay_background_color: rgba(13, 9, 24, 0.74)
+
+  modal_background_color: rgb(31, 22, 47)
+  modal_backdrop_color: rgba(8, 5, 16, 0.7)
+
+  drop_shadow_color: rgba(6, 3, 13, 0.62)
+
+  accent_background_color: &amber rgb(255, 186, 104)
+  accent_foreground_color: &ink rgb(38, 19, 28)
+
+  action_background_color: &violet rgb(139, 81, 202)
+  action_foreground_color: *moonlight
+
+  notice_color: rgb(255, 218, 150)
+  filters_color: rgb(90, 56, 125)
+
+  success_color: rgb(133, 221, 175)
+  warning_color: rgb(255, 162, 85)
+  danger_color: rgb(255, 121, 135)
+
+platforms:
+  theater: &tv
+    background_color_primary: rgb(12, 9, 24)
+    background_color_secondary: rgb(39, 26, 57)
+    foreground_color_secondary: rgb(230, 219, 243)
+    surface_background_color: rgba(224, 206, 255, 0.16)
+    accent_background_color: rgb(255, 198, 124)
+  android_tv: *tv
+
+  android:
+    background_color_secondary: rgb(33, 23, 50)
+    surface_background_color: rgba(224, 206, 255, 0.12)
+    accent_background_color: *violet
+    accent_foreground_color: *moonlight
+    action_background_color: *amber
+    action_foreground_color: *ink
+
+  ios:
+    accent_background_color: &appleViolet rgb(134, 78, 198)
+    accent_foreground_color: *moonlight
+    action_background_color: *amber
+    action_foreground_color: *ink
+  tvos:
+    background_color_primary: rgb(12, 9, 24)
+    background_color_secondary: rgb(39, 26, 57)
+    foreground_color_secondary: rgb(230, 219, 243)
+    surface_background_color: rgba(224, 206, 255, 0.16)
+    accent_background_color: *appleViolet
+    accent_foreground_color: *moonlight
+    action_background_color: *amber
+    action_foreground_color: *ink
