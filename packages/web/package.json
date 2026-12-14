@@ -15,11 +15,14 @@
     "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "exports": {
-        "require": "./dist/index.cjs",
-        "import": {
-            "types": "./dist/index.d.ts",
-            "default": "./dist/index.js"
-        }
+        ".": {
+            "require": "./dist/index.cjs",
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            }
+        },
+        "./assets/*": "./dist/assets/*"
     },
     "scripts": {
         "build": "tsup"

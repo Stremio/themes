@@ -6,20 +6,51 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.stremio.themes.themes.Night
+import java.util.Calendar
+import java.util.GregorianCalendar
 
 val DEFAULT: Theme = Night()
 
-class ThemeManager {
+data class Availability(val from: Int, val until: Int, val easter: Boolean = false) {
+    operator fun contains(date: GregorianCalendar): Boolean {
+        if (!easter) {
+            val day = (date.get(Calendar.MONTH) + 1) * 100 + date.get(Calendar.DAY_OF_MONTH)
+            return if (from <= until) day in from..until else day >= from || day <= until
+        }
+
+        val year = date.get(Calendar.YEAR)
+        val century = year / 100
+        val correction = century - century / 4
+        val cycle = year % 19
+        val moon = (19 * cycle + 15 + correction - (8 * century + 13) / 25) % 30
+        val western = if (moon == 29 || (moon == 28 && cycle > 10)) moon - 1 else moon
+        val orthodox = (19 * cycle + 15) % 30 + correction - 2
+        val marchDay = date.get(Calendar.DAY_OF_YEAR) - if (date.isLeapYear(year)) 60 else 59
+        return listOf(western, orthodox).any { offset ->
+            val sunday = 28 + offset - (year + year / 4 + offset + 2 - correction) % 7
+            marchDay - sunday in from..until
+        }
+    }
+}
+
+class ThemeManager(isTV: Boolean = false) {
+    private val themes = if (isTV) TV_THEMES else THEMES
+
     var selected: Theme by mutableStateOf(DEFAULT)
         private set
 
-    val list: List<Theme> = THEMES
-        .map { (key, value) -> value.second }
-        .sortedBy { it.scheme }
+    private val options = themes.values
+        .map { it.second }
+        .sortedWith(compareBy({ it.availability == null }, { it.scheme }))
+
+    val list: List<Theme>
+        get() {
+            val date = GregorianCalendar()
+            return options.filter { it.id == selected.id || it.availability?.contains(date) != false }
+        }
 
     fun switch(id: String) {
-        if (id !in THEMES) return
-        selected = THEMES.getValue(id).second
+        selected = themes[id]?.second ?: return
     }
 }
 

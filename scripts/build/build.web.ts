@@ -32,23 +32,24 @@ const buildWeb = async (definition: YAML, themes: YAML[]) => {
             .map((name) => `'${kebabCase(name)}': string`)
             .join(',');
 
-        const types = `type Theme = { manifest: { ${manifest} }, variables: { ${variables} } }`;
+        const types = `type Variables = { ${variables} }
+type Theme = { manifest: { ${manifest} }, variables: Variables, tv?: Partial<Variables>, availability?: { from: number, until: number, event?: 'easter' } }`;
 
         const filePath = resolvePath(out, `types.d.ts`);
         await writeFile(filePath, types);
     };
 
     const buildThemes = async () => {
-        for (const theme of themes) {
-            const manifest = theme['manifest'];
-            const variables = theme['variables'];
-
-            const formattedVariables = Object.fromEntries(
-                Object.entries(variables)
-                    .map(([key, value]) => [kebabCase(key), value])
-            );
-
-            const file = { manifest, variables: formattedVariables };
+        const format = (variables: YAML) => Object.fromEntries(
+            Object.entries(variables).map(([key, value]) => [kebabCase(key), value])
+        );
+        for (const { manifest, variables, platforms, availability } of themes) {
+            const file = {
+                manifest,
+                availability,
+                variables: format(variables),
+                tv: platforms?.theater && format(platforms.theater),
+            };
 
             const id = manifest['id'];
             const filePath = resolvePath(out, 'themes', `${id}.json`);

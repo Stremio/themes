@@ -1,4 +1,5 @@
 name: Setup
+description: Install the theme build dependencies and optional Android toolchain
 
 inputs:
   android:
