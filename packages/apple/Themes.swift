@@ -244,6 +244,30 @@ extension StremioTheme {
             availability: nil
         ),
         StremioTheme(
+            manifest: .init(id: "solstice", name: "Solstice", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: isTV ? 0x080D1EFF : 0x0B1126FF,
+                .backgroundColorSecondary: isTV ? 0x1D2242FF : 0x1B203FFF,
+                .foregroundColorPrimary: 0xFFFAEFFF,
+                .foregroundColorSecondary: isTV ? 0xDEE2F5FF : 0xC9CFE8FF,
+                .surfaceBackgroundColor: isTV ? 0xC0D4FF29 : 0xC0D4FF1A,
+                .overlayBackgroundColor: 0x080C1FB8,
+                .modalBackgroundColor: 0x161C37FF,
+                .modalBackdropColor: 0x050917AD,
+                .dropShadowColor: 0x03051099,
+                .accentBackgroundColor: 0xBF4635FF,
+                .accentForegroundColor: 0xFFFAEFFF,
+                .actionBackgroundColor: 0xFFCF78FF,
+                .actionForegroundColor: 0x241822FF,
+                .noticeColor: 0xFFDFAAFF,
+                .filtersColor: 0x3F4D86FF,
+                .successColor: 0x6BDDC1FF,
+                .warningColor: 0xFFAA61FF,
+                .dangerColor: 0xFF7B82FF,
+            ],
+            availability: .init(from: 614, until: 628)
+        ),
+        StremioTheme(
             manifest: .init(id: "valentine", name: "Valentine's Day", scheme: "dark"),
             variables: [
                 .backgroundColorPrimary: isTV ? 0x0F0915FF : 0x130C1AFF,

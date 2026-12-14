@@ -1,0 +1,68 @@
+manifest:
+  id: solstice
+  name: Solstice
+  scheme: dark
+
+availability:
+  from: '06-14'
+  until: '06-28'
+
+variables:
+  background_color_primary: rgb(11, 17, 38)
+  background_color_secondary: rgb(27, 32, 63)
+
+  foreground_color_primary: &linen rgb(255, 250, 239)
+  foreground_color_secondary: rgb(201, 207, 232)
+
+  surface_background_color: rgba(192, 212, 255, 0.1)
+  overlay_background_color: rgba(8, 12, 31, 0.72)
+
+  modal_background_color: rgb(22, 28, 55)
+  modal_backdrop_color: rgba(5, 9, 23, 0.68)
+
+  drop_shadow_color: rgba(3, 5, 16, 0.6)
+
+  accent_background_color: &sunlight rgb(255, 207, 120)
+  accent_foreground_color: &ink rgb(36, 24, 34)
+
+  action_background_color: &poppy rgb(194, 72, 53)
+  action_foreground_color: *linen
+
+  notice_color: rgb(255, 223, 170)
+  filters_color: rgb(63, 77, 134)
+
+  success_color: rgb(107, 221, 193)
+  warning_color: rgb(255, 170, 97)
+  danger_color: rgb(255, 123, 130)
+
+platforms:
+  theater: &tv
+    background_color_primary: rgb(8, 13, 30)
+    background_color_secondary: rgb(29, 34, 66)
+    foreground_color_secondary: rgb(222, 226, 245)
+    surface_background_color: rgba(192, 212, 255, 0.16)
+    accent_background_color: rgb(255, 218, 147)
+  android_tv: *tv
+
+  android:
+    background_color_secondary: rgb(25, 30, 62)
+    surface_background_color: rgba(192, 212, 255, 0.12)
+    accent_background_color: *poppy
+    accent_foreground_color: *linen
+    action_background_color: *sunlight
+    action_foreground_color: *ink
+
+  ios:
+    accent_background_color: &applePoppy rgb(191, 70, 53)
+    accent_foreground_color: *linen
+    action_background_color: *sunlight
+    action_foreground_color: *ink
+  tvos:
+    background_color_primary: rgb(8, 13, 30)
+    background_color_secondary: rgb(29, 34, 66)
+    foreground_color_secondary: rgb(222, 226, 245)
+    surface_background_color: rgba(192, 212, 255, 0.16)
+    accent_background_color: *applePoppy
+    accent_foreground_color: *linen
+    action_background_color: *sunlight
+    action_foreground_color: *ink
