@@ -1,0 +1,66 @@
+manifest:
+  id: newyear
+  name: New Year
+  scheme: dark
+
+availability: { from: '12-28', until: '01-05' }
+
+variables:
+  background_color_primary: rgb(6, 11, 27)
+  background_color_secondary: rgb(20, 34, 70)
+
+  foreground_color_primary: &porcelain rgb(255, 251, 243)
+  foreground_color_secondary: rgb(196, 209, 237)
+
+  surface_background_color: rgba(192, 212, 255, 0.1)
+  overlay_background_color: rgba(5, 10, 25, 0.72)
+
+  modal_background_color: rgb(16, 25, 51)
+  modal_backdrop_color: rgba(3, 6, 18, 0.7)
+
+  drop_shadow_color: rgba(1, 4, 17, 0.64)
+
+  accent_background_color: &champagne rgb(248, 213, 152)
+  accent_foreground_color: &midnight rgb(13, 19, 40)
+
+  action_background_color: &iris rgb(85, 104, 205)
+  action_foreground_color: *porcelain
+
+  notice_color: rgb(255, 231, 183)
+  filters_color: rgb(49, 73, 137)
+
+  success_color: rgb(113, 227, 205)
+  warning_color: rgb(255, 173, 108)
+  danger_color: rgb(255, 127, 149)
+
+platforms:
+  theater: &tv
+    background_color_primary: rgb(4, 8, 21)
+    background_color_secondary: rgb(22, 36, 72)
+    foreground_color_secondary: rgb(218, 228, 250)
+    surface_background_color: rgba(192, 212, 255, 0.16)
+    accent_background_color: rgb(255, 222, 164)
+  android_tv: *tv
+
+  android:
+    background_color_secondary: rgb(16, 29, 61)
+    surface_background_color: rgba(192, 212, 255, 0.12)
+    accent_background_color: *iris
+    accent_foreground_color: *porcelain
+    action_background_color: *champagne
+    action_foreground_color: *midnight
+
+  ios:
+    accent_background_color: *iris
+    accent_foreground_color: *porcelain
+    action_background_color: *champagne
+    action_foreground_color: *midnight
+  tvos:
+    background_color_primary: rgb(4, 8, 21)
+    background_color_secondary: rgb(22, 36, 72)
+    foreground_color_secondary: rgb(218, 228, 250)
+    surface_background_color: rgba(192, 212, 255, 0.16)
+    accent_background_color: *iris
+    accent_foreground_color: *porcelain
+    action_background_color: *champagne
+    action_foreground_color: *midnight
