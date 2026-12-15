@@ -76,6 +76,30 @@ extension StremioTheme {
             availability: .init(from: 1125, until: 107)
         ),
         StremioTheme(
+            manifest: .init(id: "easter", name: "Easter", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: isTV ? 0x0D0A1BFF : 0x100D20FF,
+                .backgroundColorSecondary: isTV ? 0x241A39FF : 0x231937FF,
+                .foregroundColorPrimary: 0xFFF9F6FF,
+                .foregroundColorSecondary: isTV ? 0xE5DEF2FF : 0xD2CAE2FF,
+                .surfaceBackgroundColor: isTV ? 0xE9DCFF29 : 0xE9DCFF17,
+                .overlayBackgroundColor: 0x0E0B1DB8,
+                .modalBackgroundColor: 0x1E1630FF,
+                .modalBackdropColor: 0x0A0717AD,
+                .dropShadowColor: 0x07051099,
+                .accentBackgroundColor: 0x8553C1FF,
+                .accentForegroundColor: 0xFFF9F6FF,
+                .actionBackgroundColor: 0x9BE8CCFF,
+                .actionForegroundColor: 0x11242BFF,
+                .noticeColor: 0xFFDEA4FF,
+                .filtersColor: 0x553C7CFF,
+                .successColor: 0x71DC9FFF,
+                .warningColor: 0xFFB96DFF,
+                .dangerColor: 0xFF8598FF,
+            ],
+            availability: .init(from: -7, until: 1, easter: true)
+        ),
+        StremioTheme(
             manifest: .init(id: "halloween", name: "Halloween", scheme: "dark"),
             variables: [
                 .backgroundColorPrimary: isTV ? 0x0C0918FF : 0x100C1EFF,
