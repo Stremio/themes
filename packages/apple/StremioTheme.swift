@@ -11,7 +11,7 @@ public struct StremioTheme: Identifiable, Sendable {
     }
 
     public enum Artwork: String, Sendable {
-        case logo, lights, snow, village
+        case logo, lights, texture, scene
     }
 
     struct Availability: Sendable {
