@@ -46,7 +46,7 @@ for (const file of files) {
     }
 
     for (const [platform, overrides] of Object.entries(theme.platforms)) {
-        if (!['theater', 'android', 'android_tv'].includes(platform)) {
+        if (!['theater', 'android', 'android_tv', 'ios', 'tvos'].includes(platform)) {
             throw new Error(`Unknown platform '${platform}'`);
         }
         if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) {

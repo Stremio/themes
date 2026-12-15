@@ -9,6 +9,7 @@
         "build": "node ./scripts/build/index.ts",
         "build:web": "pnpm build --web && pnpm -r build",
         "build:android": "pnpm build --android && cd packages/android && ./gradlew publishToMavenLocal",
+        "build:apple": "pnpm build --apple",
         "lint": "node ./scripts/lint.ts"
     },
     "engines": {

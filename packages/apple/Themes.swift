@@ -1,0 +1,175 @@
+extension StremioTheme {
+    public enum ColorKey: String, Sendable {
+        case backgroundColorPrimary = "background_color_primary"
+        case backgroundColorSecondary = "background_color_secondary"
+        case foregroundColorPrimary = "foreground_color_primary"
+        case foregroundColorSecondary = "foreground_color_secondary"
+        case surfaceBackgroundColor = "surface_background_color"
+        case overlayBackgroundColor = "overlay_background_color"
+        case modalBackgroundColor = "modal_background_color"
+        case modalBackdropColor = "modal_backdrop_color"
+        case dropShadowColor = "drop_shadow_color"
+        case accentBackgroundColor = "accent_background_color"
+        case accentForegroundColor = "accent_foreground_color"
+        case actionBackgroundColor = "action_background_color"
+        case actionForegroundColor = "action_foreground_color"
+        case noticeColor = "notice_color"
+        case filtersColor = "filters_color"
+        case successColor = "success_color"
+        case warningColor = "warning_color"
+        case dangerColor = "danger_color"
+    }
+
+    #if os(tvOS)
+    private static let isTV = true
+    #else
+    private static let isTV = false
+    #endif
+
+    public static let all: [StremioTheme] = [
+        StremioTheme(
+            manifest: .init(id: "blueberry", name: "Blueberry", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: 0x0C0B11FF,
+                .backgroundColorSecondary: 0x1A173EFF,
+                .foregroundColorPrimary: 0xFFFFFFE6,
+                .foregroundColorSecondary: 0xCAC4D0FF,
+                .surfaceBackgroundColor: 0xFFFFFF0D,
+                .overlayBackgroundColor: 0x080817A6,
+                .modalBackgroundColor: 0x0F0D20FF,
+                .modalBackdropColor: 0x00000066,
+                .dropShadowColor: 0x0F0D20FF,
+                .accentBackgroundColor: 0x7B5BF5FF,
+                .accentForegroundColor: 0xFFFFFFE6,
+                .actionBackgroundColor: 0x22B365FF,
+                .actionForegroundColor: 0xFFFFFFE6,
+                .noticeColor: 0xF6C700FF,
+                .filtersColor: 0x1245A6FF,
+                .successColor: 0x22B365FF,
+                .warningColor: 0xDC9718FF,
+                .dangerColor: 0xDC2626FF,
+            ],
+            availability: nil
+        ),
+        StremioTheme(
+            manifest: .init(id: "lime", name: "Lime", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: 0x020302FF,
+                .backgroundColorSecondary: 0x101200FF,
+                .foregroundColorPrimary: 0xF9F9F9FF,
+                .foregroundColorSecondary: 0xCAC4D0FF,
+                .surfaceBackgroundColor: 0xAEAEAE1A,
+                .overlayBackgroundColor: 0x00000073,
+                .modalBackgroundColor: 0x151713FF,
+                .modalBackdropColor: 0x02030299,
+                .dropShadowColor: 0x111400E6,
+                .accentBackgroundColor: 0xD1F600FF,
+                .accentForegroundColor: 0x0C0C0CFF,
+                .actionBackgroundColor: 0x77B322FF,
+                .actionForegroundColor: 0xF9F9F9FF,
+                .noticeColor: 0xB64711FF,
+                .filtersColor: 0x77B322FF,
+                .successColor: 0x8ADC26FF,
+                .warningColor: 0xD18926FF,
+                .dangerColor: 0xDC2626FF,
+            ],
+            availability: nil
+        ),
+        StremioTheme(
+            manifest: .init(id: "night", name: "Night", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: 0x0C0B11FF,
+                .backgroundColorSecondary: 0x1D1B25FF,
+                .foregroundColorPrimary: 0xF9F9F9FF,
+                .foregroundColorSecondary: 0xCAC4D0FF,
+                .surfaceBackgroundColor: 0xAEAEAE1A,
+                .overlayBackgroundColor: 0x00000073,
+                .modalBackgroundColor: 0x100F16FF,
+                .modalBackdropColor: 0x0C0B1199,
+                .dropShadowColor: 0xFFFFFF1A,
+                .accentBackgroundColor: 0x7B5BF5FF,
+                .accentForegroundColor: 0xF9F9F9FF,
+                .actionBackgroundColor: 0x22B365FF,
+                .actionForegroundColor: 0xF9F9F9FF,
+                .noticeColor: 0xF6C700FF,
+                .filtersColor: 0x1245A6FF,
+                .successColor: 0x8ADC26FF,
+                .warningColor: 0xD18926FF,
+                .dangerColor: 0xDC2626FF,
+            ],
+            availability: nil
+        ),
+        StremioTheme(
+            manifest: .init(id: "ocean", name: "Ocean", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: 0x040E1CFF,
+                .backgroundColorSecondary: 0x1E324BFF,
+                .foregroundColorPrimary: 0xF9F9F9FF,
+                .foregroundColorSecondary: 0xCAC4D0FF,
+                .surfaceBackgroundColor: 0x8CAEAD1A,
+                .overlayBackgroundColor: 0x00000073,
+                .modalBackgroundColor: 0x08101DFF,
+                .modalBackdropColor: 0x040E1C99,
+                .dropShadowColor: 0xFFFFFF1A,
+                .accentBackgroundColor: 0x5B7FF5FF,
+                .accentForegroundColor: 0xF9F9F9FF,
+                .actionBackgroundColor: 0x349699FF,
+                .actionForegroundColor: 0xF9F9F9FF,
+                .noticeColor: 0xF6C700FF,
+                .filtersColor: 0x5B7FF5FF,
+                .successColor: 0x8ADC26FF,
+                .warningColor: 0xD18926FF,
+                .dangerColor: 0xDC2626FF,
+            ],
+            availability: nil
+        ),
+        StremioTheme(
+            manifest: .init(id: "paper", name: "Paper", scheme: "light"),
+            variables: [
+                .backgroundColorPrimary: 0xBDBDBDFF,
+                .backgroundColorSecondary: 0xF7F4F4FF,
+                .foregroundColorPrimary: 0x161616FF,
+                .foregroundColorSecondary: 0x232323FF,
+                .surfaceBackgroundColor: 0x0000000D,
+                .overlayBackgroundColor: 0xFFFFFF7A,
+                .modalBackgroundColor: 0xE8E8E8FF,
+                .modalBackdropColor: 0x2727275C,
+                .dropShadowColor: 0x0000001A,
+                .accentBackgroundColor: 0x7B5BF5FF,
+                .accentForegroundColor: 0xF7F4F4FF,
+                .actionBackgroundColor: 0x4FD370FF,
+                .actionForegroundColor: 0xF7F4F4FF,
+                .noticeColor: 0xF6C700FF,
+                .filtersColor: 0x1245A6FF,
+                .successColor: 0x2CDC26FF,
+                .warningColor: 0xF7B22FFF,
+                .dangerColor: 0xDC2626FF,
+            ],
+            availability: nil
+        ),
+        StremioTheme(
+            manifest: .init(id: "vulcano", name: "Vulcano", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: 0x080302FF,
+                .backgroundColorSecondary: 0x200808FF,
+                .foregroundColorPrimary: 0xF9F9F9FF,
+                .foregroundColorSecondary: 0xCAC4D0FF,
+                .surfaceBackgroundColor: 0xAEAEAE1A,
+                .overlayBackgroundColor: 0x00000073,
+                .modalBackgroundColor: 0x1D0908FF,
+                .modalBackdropColor: 0x08030299,
+                .dropShadowColor: 0x1B0500E6,
+                .accentBackgroundColor: 0xBB3D24FF,
+                .accentForegroundColor: 0xF9F9F9FF,
+                .actionBackgroundColor: 0x9B4231FF,
+                .actionForegroundColor: 0xF9F9F9FF,
+                .noticeColor: 0xF6C700FF,
+                .filtersColor: 0xAC3B2AFF,
+                .successColor: 0xCFE26DFF,
+                .warningColor: 0xF2A53BFF,
+                .dangerColor: 0xE95858FF,
+            ],
+            availability: nil
+        ),
+    ]
+}

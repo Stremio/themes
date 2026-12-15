@@ -1,0 +1,37 @@
+name: Build Apple
+
+on:
+  push:
+    branches: '**'
+    paths:
+      - 'Package.swift'
+      - 'packages/apple/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/build-apple.yml'
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          android: false
+
+      - name: Check generated themes and artwork
+        run: |
+          pnpm build:apple
+          if [[ -n "$(git status --porcelain -- packages/apple)" ]]; then
+            echo "Run pnpm build:apple and commit the updated package resources."
+            git status --short -- packages/apple
+            exit 1
+          fi
+
+      - name: Build Swift package
+        run: |
+          for platform in iOS tvOS; do
+            xcodebuild -scheme StremioThemes -destination "generic/platform=$platform" CODE_SIGNING_ALLOWED=NO build
+          done
