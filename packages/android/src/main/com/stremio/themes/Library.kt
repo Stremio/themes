@@ -33,13 +33,11 @@ data class Availability(val from: Int, val until: Int, val easter: Boolean = fal
     }
 }
 
-class ThemeManager(isTV: Boolean = false) {
-    private val themes = if (isTV) TV_THEMES else THEMES
-
+class ThemeManager(@Suppress("UNUSED_PARAMETER") isTV: Boolean = false) {
     var selected: Theme by mutableStateOf(DEFAULT)
         private set
 
-    private val options = themes.values
+    private val options = THEMES.values
         .map { it.second }
         .sortedWith(compareBy({ it.availability == null }, { it.scheme }))
 
@@ -50,7 +48,7 @@ class ThemeManager(isTV: Boolean = false) {
         }
 
     fun switch(id: String) {
-        selected = themes[id]?.second ?: return
+        selected = THEMES[id]?.second ?: return
     }
 }
 

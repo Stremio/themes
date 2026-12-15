@@ -22,26 +22,20 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
             .map((theme) => `import com.stremio.themes.themes.${pascalCase(theme.manifest.id)}`)
             .join('\n');
 
-        const entries = (platform: string) => themes.map(({ manifest, platforms }) => {
-            const args = Object.entries(platforms?.[platform] ?? {})
-                .map(([key, value]) => `${camelCase(key)} = ${toColor(value as string)}`)
-                .join(', ');
-            return `"${manifest.id}" to Pair("${manifest.name}", ${pascalCase(manifest.id)}(${args}))`;
-        }).join(',\n');
+        const entries = themes
+            .map(({ manifest }) => `"${manifest.id}" to Pair("${manifest.name}", ${pascalCase(manifest.id)}())`)
+            .join(',\n');
 
         const file = `
             package com.stremio.themes
 
-            import androidx.compose.ui.graphics.Color
             ${imports}
 
             val THEMES: Map<String, Pair<String, Theme>> = mapOf(
-            ${entries('android')}
+            ${entries}
             )
 
-            val TV_THEMES: Map<String, Pair<String, Theme>> = mapOf(
-            ${entries('android_tv')}
-            )
+            val TV_THEMES = THEMES
         `;
 
         const filePath = resolvePath(out, 'Themes.kt');

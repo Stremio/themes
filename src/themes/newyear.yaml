@@ -20,10 +20,10 @@ variables:
 
   drop_shadow_color: rgba(1, 4, 17, 0.64)
 
-  accent_background_color: &champagne rgb(248, 213, 152)
-  accent_foreground_color: &midnight rgb(13, 19, 40)
+  accent_background_color: rgb(248, 213, 152)
+  accent_foreground_color: rgb(13, 19, 40)
 
-  action_background_color: &iris rgb(85, 104, 205)
+  action_background_color: rgb(85, 104, 205)
   action_foreground_color: *porcelain
 
   notice_color: rgb(255, 231, 183)
@@ -32,35 +32,3 @@ variables:
   success_color: rgb(113, 227, 205)
   warning_color: rgb(255, 173, 108)
   danger_color: rgb(255, 127, 149)
-
-platforms:
-  theater: &tv
-    background_color_primary: rgb(4, 8, 21)
-    background_color_secondary: rgb(22, 36, 72)
-    foreground_color_secondary: rgb(218, 228, 250)
-    surface_background_color: rgba(192, 212, 255, 0.16)
-    accent_background_color: rgb(255, 222, 164)
-  android_tv: *tv
-
-  android:
-    background_color_secondary: rgb(16, 29, 61)
-    surface_background_color: rgba(192, 212, 255, 0.12)
-    accent_background_color: *iris
-    accent_foreground_color: *porcelain
-    action_background_color: *champagne
-    action_foreground_color: *midnight
-
-  ios:
-    accent_background_color: *iris
-    accent_foreground_color: *porcelain
-    action_background_color: *champagne
-    action_foreground_color: *midnight
-  tvos:
-    background_color_primary: rgb(4, 8, 21)
-    background_color_secondary: rgb(22, 36, 72)
-    foreground_color_secondary: rgb(218, 228, 250)
-    surface_background_color: rgba(192, 212, 255, 0.16)
-    accent_background_color: *iris
-    accent_foreground_color: *porcelain
-    action_background_color: *champagne
-    action_foreground_color: *midnight
