@@ -148,6 +148,30 @@ extension StremioTheme {
             availability: nil
         ),
         StremioTheme(
+            manifest: .init(id: "newyear", name: "New Year", scheme: "dark"),
+            variables: [
+                .backgroundColorPrimary: isTV ? 0x040815FF : 0x060B1BFF,
+                .backgroundColorSecondary: isTV ? 0x162448FF : 0x142246FF,
+                .foregroundColorPrimary: 0xFFFBF3FF,
+                .foregroundColorSecondary: isTV ? 0xDAE4FAFF : 0xC4D1EDFF,
+                .surfaceBackgroundColor: isTV ? 0xC0D4FF29 : 0xC0D4FF1A,
+                .overlayBackgroundColor: 0x050A19B8,
+                .modalBackgroundColor: 0x101933FF,
+                .modalBackdropColor: 0x030612B3,
+                .dropShadowColor: 0x010411A3,
+                .accentBackgroundColor: 0x5568CDFF,
+                .accentForegroundColor: 0xFFFBF3FF,
+                .actionBackgroundColor: 0xF8D598FF,
+                .actionForegroundColor: 0x0D1328FF,
+                .noticeColor: 0xFFE7B7FF,
+                .filtersColor: 0x314989FF,
+                .successColor: 0x71E3CDFF,
+                .warningColor: 0xFFAD6CFF,
+                .dangerColor: 0xFF7F95FF,
+            ],
+            availability: .init(from: 1228, until: 105)
+        ),
+        StremioTheme(
             manifest: .init(id: "night", name: "Night", scheme: "dark"),
             variables: [
                 .backgroundColorPrimary: 0x0C0B11FF,
