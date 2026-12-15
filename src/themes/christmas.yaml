@@ -1,0 +1,68 @@
+manifest:
+  id: christmas
+  name: Christmas
+  scheme: dark
+
+availability:
+  from: "11-25"
+  until: "01-07"
+
+variables:
+  background_color_primary: rgb(5, 19, 20)
+  background_color_secondary: rgb(13, 55, 48)
+
+  foreground_color_primary: &ivory rgb(255, 249, 235)
+  foreground_color_secondary: rgb(197, 216, 205)
+
+  surface_background_color: rgba(209, 242, 222, 0.09)
+  overlay_background_color: rgba(3, 17, 18, 0.72)
+
+  modal_background_color: rgb(12, 38, 35)
+  modal_backdrop_color: rgba(2, 12, 14, 0.68)
+
+  drop_shadow_color: rgba(1, 10, 11, 0.6)
+
+  accent_background_color: &gold rgb(255, 211, 138)
+  accent_foreground_color: &ink rgb(35, 25, 12)
+
+  action_background_color: &cranberry rgb(205, 50, 73)
+  action_foreground_color: *ivory
+
+  notice_color: rgb(255, 227, 159)
+  filters_color: rgb(21, 100, 84)
+
+  success_color: rgb(103, 222, 163)
+  warning_color: rgb(255, 177, 88)
+  danger_color: rgb(255, 118, 122)
+
+platforms:
+  theater: &tv
+    background_color_primary: rgb(4, 16, 17)
+    background_color_secondary: rgb(14, 58, 49)
+    foreground_color_secondary: rgb(219, 232, 220)
+    surface_background_color: rgba(209, 242, 222, 0.16)
+    accent_background_color: rgb(255, 218, 146)
+  android_tv: *tv
+
+  android:
+    background_color_secondary: rgb(10, 47, 42)
+    surface_background_color: rgba(209, 242, 222, 0.12)
+    accent_background_color: *cranberry
+    accent_foreground_color: *ivory
+    action_background_color: *gold
+    action_foreground_color: *ink
+
+  ios:
+    accent_background_color: &appleCranberry rgb(197, 45, 70)
+    accent_foreground_color: *ivory
+    action_background_color: *gold
+    action_foreground_color: *ink
+  tvos:
+    background_color_primary: rgb(4, 16, 17)
+    background_color_secondary: rgb(14, 58, 49)
+    foreground_color_secondary: rgb(219, 232, 220)
+    surface_background_color: rgba(209, 242, 222, 0.16)
+    accent_background_color: *appleCranberry
+    accent_foreground_color: *ivory
+    action_background_color: *gold
+    action_foreground_color: *ink
