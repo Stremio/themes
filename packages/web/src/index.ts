@@ -53,13 +53,10 @@ const list = (themes: Theme[]) => themes.map(({ manifest, variables, availabilit
 const createThemeManager = (platform: Platform) => {
     const defaultId = DEFAULTS[platform];
     let activeId = defaultId;
-    const available = THEMES.map((theme) => platform === Platform.TV && theme.tv
-        ? { ...theme, variables: { ...theme.variables, ...theme.tv } }
-        : theme);
 
     const options = (selectedId = activeId, date = new Date()) => {
         const today = (date.getMonth() + 1) * 100 + date.getDate();
-        return list(available.filter(({ manifest, availability }) => {
+        return list(THEMES.filter(({ manifest, availability }) => {
             if (!availability || manifest.id === selectedId) return true;
             const { from, until } = availability;
             if (availability.event === 'easter') return easterWindow(date, from, until);
@@ -68,7 +65,7 @@ const createThemeManager = (platform: Platform) => {
     };
 
     const set = (id: string = defaultId) => {
-        const theme = available.find(({ manifest }) => manifest.id === id);
+        const theme = THEMES.find(({ manifest }) => manifest.id === id);
         if (!theme) return;
 
         let style = document.getElementById(STYLESHEET_ID);

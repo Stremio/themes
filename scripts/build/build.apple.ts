@@ -11,14 +11,11 @@ const buildApple = async (definition: YAML, themes: YAML[]) => {
 
     const variables = Object.keys(definition.variables);
     const keys = variables.map((key) => `        case ${camelCase(key)} = "${key}"`).join('\n');
-    const entries = themes.map(({ manifest, variables: colors, platforms, availability }) => {
+    const entries = themes.map(({ manifest, variables: colors, availability }) => {
         const { id, name, scheme } = manifest;
-        const palette = variables.map((key) => {
-            const ios = rgba(platforms?.ios?.[key] ?? colors[key]);
-            const tvos = rgba(platforms?.tvos?.[key] ?? colors[key]);
-            const value = ios === tvos ? ios : `isTV ? ${tvos} : ${ios}`;
-            return `                .${camelCase(key)}: ${value},`;
-        }).join('\n');
+        const palette = variables
+            .map((key) => `                .${camelCase(key)}: ${rgba(colors[key])},`)
+            .join('\n');
         const event = availability?.event === 'easter' ? ', easter: true' : '';
         const window = availability ? `.init(from: ${availability.from}, until: ${availability.until}${event})` : 'nil';
         return `        StremioTheme(
@@ -34,12 +31,6 @@ ${palette}
     public enum ColorKey: String, Sendable {
 ${keys}
     }
-
-    #if os(tvOS)
-    private static let isTV = true
-    #else
-    private static let isTV = false
-    #endif
 
     public static let all: [StremioTheme] = [
 ${entries.join('\n')}

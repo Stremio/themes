@@ -22,10 +22,10 @@ variables:
 
   drop_shadow_color: rgba(6, 3, 13, 0.62)
 
-  accent_background_color: &amber rgb(255, 186, 104)
-  accent_foreground_color: &ink rgb(38, 19, 28)
+  accent_background_color: rgb(255, 186, 104)
+  accent_foreground_color: rgb(38, 19, 28)
 
-  action_background_color: &violet rgb(139, 81, 202)
+  action_background_color: rgb(139, 81, 202)
   action_foreground_color: *moonlight
 
   notice_color: rgb(255, 218, 150)
@@ -34,35 +34,3 @@ variables:
   success_color: rgb(133, 221, 175)
   warning_color: rgb(255, 162, 85)
   danger_color: rgb(255, 121, 135)
-
-platforms:
-  theater: &tv
-    background_color_primary: rgb(12, 9, 24)
-    background_color_secondary: rgb(39, 26, 57)
-    foreground_color_secondary: rgb(230, 219, 243)
-    surface_background_color: rgba(224, 206, 255, 0.16)
-    accent_background_color: rgb(255, 198, 124)
-  android_tv: *tv
-
-  android:
-    background_color_secondary: rgb(33, 23, 50)
-    surface_background_color: rgba(224, 206, 255, 0.12)
-    accent_background_color: *violet
-    accent_foreground_color: *moonlight
-    action_background_color: *amber
-    action_foreground_color: *ink
-
-  ios:
-    accent_background_color: &appleViolet rgb(134, 78, 198)
-    accent_foreground_color: *moonlight
-    action_background_color: *amber
-    action_foreground_color: *ink
-  tvos:
-    background_color_primary: rgb(12, 9, 24)
-    background_color_secondary: rgb(39, 26, 57)
-    foreground_color_secondary: rgb(230, 219, 243)
-    surface_background_color: rgba(224, 206, 255, 0.16)
-    accent_background_color: *appleViolet
-    accent_foreground_color: *moonlight
-    action_background_color: *amber
-    action_foreground_color: *ink

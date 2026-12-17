@@ -40,22 +40,8 @@ for (const file of files) {
 
     validateProperties(definition, theme);
 
-    if (theme.platforms === undefined) continue;
-    if (!theme.platforms || typeof theme.platforms !== 'object' || Array.isArray(theme.platforms)) {
-        throw new Error('Expected a map of platforms');
-    }
-
-    for (const [platform, overrides] of Object.entries(theme.platforms)) {
-        if (!['theater', 'android', 'android_tv', 'ios', 'tvos'].includes(platform)) {
-            throw new Error(`Unknown platform '${platform}'`);
-        }
-        if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) {
-            throw new Error(`Invalid overrides for '${platform}'`);
-        }
-        for (const [key, value] of Object.entries(overrides)) {
-            if (typeof value !== 'string') throw new Error(`Invalid color for '${platform}.${key}'`);
-            validateProperty(key, value, definition.variables[key]);
-        }
+    if ('platforms' in theme) {
+        throw new Error('Remove platform overrides and define shared colors in variables');
     }
 }
 
