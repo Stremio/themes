@@ -73,7 +73,7 @@ extension StremioTheme {
                 .warningColor: 0xFFB158FF,
                 .dangerColor: 0xFF767AFF,
             ],
-            availability: .init(from: 1125, until: 107)
+            availability: .init(from: 1125, until: 1228)
         ),
         StremioTheme(
             manifest: .init(id: "easter", name: "Easter", scheme: "dark"),
@@ -169,7 +169,7 @@ extension StremioTheme {
                 .warningColor: 0xFFAD6CFF,
                 .dangerColor: 0xFF7F95FF,
             ],
-            availability: .init(from: 1228, until: 105)
+            availability: .init(from: 1229, until: 105)
         ),
         StremioTheme(
             manifest: .init(id: "night", name: "Night", scheme: "dark"),

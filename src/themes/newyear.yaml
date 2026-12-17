@@ -3,7 +3,7 @@ manifest:
   name: New Year
   scheme: dark
 
-availability: { from: '12-28', until: '01-05' }
+availability: { from: '12-29', until: '01-05' }
 
 variables:
   background_color_primary: rgb(6, 11, 27)
