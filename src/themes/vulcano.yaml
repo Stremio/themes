@@ -8,7 +8,7 @@ variables:
   background_color_secondary: rgb(32 8 8)
 
   foreground_color_primary: rgb(249, 249, 249)
-  foreground_color_secondary: rgb(202, 196, 208)
+  foreground_color_secondary: rgb(190, 190, 190)
 
   surface_background_color: rgba(174, 174, 174, 0.1)
   overlay_background_color: rgba(0, 0, 0, 0.45)
