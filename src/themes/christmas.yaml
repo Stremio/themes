@@ -5,7 +5,7 @@ manifest:
 
 availability:
   from: "11-25"
-  until: "01-07"
+  until: "12-28"
 
 variables:
   background_color_primary: rgb(5, 19, 20)
