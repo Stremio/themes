@@ -1,6 +1,12 @@
 import { writeFile, resolvePath, removeFiles, createDir } from '../utils.ts';
 
 import { kebabCase } from 'change-case';
+import parseColor from 'color';
+
+const toColor = (value: string) => parseColor(value).rgb().string();
+const format = (variables: YAML) => Object.fromEntries(
+    Object.entries(variables).map(([key, value]) => [kebabCase(key), toColor(value as string)])
+);
 
 const buildWeb = async (definition: YAML, themes: YAML[]) => {
     console.log('Build for Web...');
@@ -39,9 +45,6 @@ const buildWeb = async (definition: YAML, themes: YAML[]) => {
     };
 
     const buildThemes = async () => {
-        const format = (variables: YAML) => Object.fromEntries(
-            Object.entries(variables).map(([key, value]) => [kebabCase(key), value])
-        );
         for (const { manifest, variables, availability } of themes) {
             const file = {
                 manifest,
