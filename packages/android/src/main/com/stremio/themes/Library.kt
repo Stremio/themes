@@ -33,6 +33,13 @@ data class Availability(val from: Int, val until: Int, val easter: Boolean = fal
     }
 }
 
+data class Artwork(
+    val logo: String? = null,
+    val lights: String? = null,
+    val texture: String? = null,
+    val scene: String? = null,
+)
+
 class ThemeManager(@Suppress("UNUSED_PARAMETER") isTV: Boolean = false) {
     var selected: Theme by mutableStateOf(DEFAULT)
         private set

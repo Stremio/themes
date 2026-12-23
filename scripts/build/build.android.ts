@@ -1,5 +1,6 @@
 import { writeFile, resolvePath, removeFiles, createDir, findFiles, copyFile } from '../utils.ts';
 
+import path from 'node:path';
 import { camelCase, pascalCase } from 'change-case';
 import parseColor from 'color';
 
@@ -62,6 +63,7 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
             interface Theme {
             ${manifest}
             val availability: Availability? get() = null
+            val artwork: Artwork? get() = null
             ${variables}
             }
         `;
@@ -89,9 +91,17 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
             const availability = theme.availability;
             const event = availability?.event === 'easter' ? ', easter = true' : '';
             const window = availability ? `Availability(${availability.from}, ${availability.until}${event})` : null;
+
+            const assetsPath = resolvePath('src', 'assets', manifest.id);
+            const assetsFiles = await findFiles(assetsPath, ['png', 'svg']);
+            const artwork = assetsFiles
+                .map((file) => `${path.parse(file).name} = "file:///android_asset/themes/${manifest.id}/${file}"`)
+                .join(', ');
+
             const file = `
                 package com.stremio.themes.themes
 
+                import com.stremio.themes.Artwork
                 import com.stremio.themes.Availability
                 import com.stremio.themes.Theme
                 import androidx.compose.ui.graphics.Color
@@ -99,6 +109,7 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
                 data class ${className} (
                 ${manifestClass}
                 ${window ? `override val availability: Availability = ${window},` : ''}
+                ${artwork ? `override val artwork: Artwork = Artwork(${artwork}),` : ''}
                 ${variablesClass}
                 ) : Theme
             `;
