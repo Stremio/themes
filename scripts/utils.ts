@@ -1,6 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import YAML from 'yaml';
+import { Resvg } from '@resvg/resvg-js';
 
 const resolvePath = (...filePaths: string[]) => {
     return path.resolve(process.cwd(), ...filePaths);
@@ -9,6 +10,11 @@ const resolvePath = (...filePaths: string[]) => {
 const listFiles = async (dirPath: string) => {
     const files = await fs.promises.readdir(dirPath);
     return files.map((fileName) => path.join(dirPath, fileName));
+};
+
+const findFiles = async (dirPath: string, extensions: string[]) => {
+    const pattern = extensions.join(',');
+    return fs.globSync(`*.{${pattern}}`, { cwd: dirPath });
 };
 
 const parseYAML = (filePath: string) => {
@@ -37,10 +43,20 @@ const parseTheme = (filePath: string) => {
     return theme;
 };
 
-const writeFile = async (filePath: string, data: string) => {
+const toPNG = (filePath: string) => {
+    const file = fs.readFileSync(filePath);
+    const { ext } = path.parse(filePath);
+    return ext === '.svg' ? new Resvg(file, { fitTo: { mode: 'zoom', value: 2 } }).render().asPng() : file;
+};
+
+const writeFile = async (filePath: string, data: string | Buffer) => {
     await fs.promises.writeFile(filePath, data, {
         encoding: 'utf-8',
     });
+};
+
+const copyFile = async (filePath: string, destPath: string) => {
+    await fs.promises.copyFile(filePath, destPath);
 };
 
 const removeFiles = async (path: string) => {
@@ -59,9 +75,12 @@ const createDir = async (dirPath: string) => {
 export {
     resolvePath,
     listFiles,
+    findFiles,
     parseYAML,
     parseTheme,
+    toPNG,
     writeFile,
+    copyFile,
     removeFiles,
     createDir,
 };

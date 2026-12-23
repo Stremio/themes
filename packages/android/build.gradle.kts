@@ -22,7 +22,7 @@ android {
     sourceSets {
         getByName("main") {
             kotlin.directories += "src/main"
-            res.srcDir("src/generated/res")
+            assets.srcDir("src/generated/assets")
         }
     }
 

@@ -1,5 +1,4 @@
-import { writeFile, resolvePath, removeFiles, createDir } from '../utils.ts';
-import buildDrawables from './build.drawables.ts';
+import { writeFile, resolvePath, removeFiles, createDir, findFiles, copyFile } from '../utils.ts';
 
 import { camelCase, pascalCase } from 'change-case';
 import parseColor from 'color';
@@ -16,6 +15,10 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
     await removeFiles(resolvePath(out, 'themes'));
     await createDir(resolvePath(out, 'themes'));
     await removeFiles(resolvePath(out, 'types.d.ts'));
+
+    const assetsOut = resolvePath('packages', 'android', 'src', 'generated', 'assets', 'themes');
+    await removeFiles(assetsOut);
+    await createDir(assetsOut);
 
     const buildImports = async () => {
         const imports = themes
@@ -105,10 +108,24 @@ const buildAndroid = async (definition: YAML, themes: YAML[]) => {
         }
     };
 
+    const buildAssets = async () => {
+        for (const theme of themes) {
+            const themeId = theme['manifest'].id;
+            const assetsPath = resolvePath('src', 'assets', themeId);
+            const assetsFiles = await findFiles(assetsPath, ['png', 'svg']);
+
+            for (const file of assetsFiles) {
+                const filePath = resolvePath(assetsOut, themeId, file);
+                await createDir(resolvePath(assetsOut, themeId));
+                await copyFile(resolvePath(assetsPath, file), filePath);
+            }
+        }
+    };
+
     await buildImports();
     await buildTypes();
     await buildThemes();
-    await buildDrawables(resolvePath('packages', 'android', 'src', 'generated', 'res', 'drawable-nodpi'));
+    await buildAssets();
 };
 
 export default buildAndroid;

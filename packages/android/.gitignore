@@ -5,7 +5,7 @@
 .kotlin
 .DS_Store
 /build
-/src/generated/res
+/src/generated
 /captures
 .externalNativeBuild
 .cxx

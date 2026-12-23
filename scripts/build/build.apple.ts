@@ -1,13 +1,29 @@
+import path from 'node:path';
 import { camelCase } from 'change-case';
 import parseColor from 'color';
-import { resolvePath, writeFile } from '../utils.ts';
-import buildDrawables from './build.drawables.ts';
+import { createDir, findFiles, toPNG, removeFiles, resolvePath, writeFile } from '../utils.ts';
 
 const rgba = (color: string) => parseColor(color).hexa().replace('#', '0x');
 
 const buildApple = async (definition: YAML, themes: YAML[]) => {
     const target = resolvePath('packages', 'apple');
-    await buildDrawables(resolvePath(target, 'dist', 'assets'));
+
+    const assetsOut = resolvePath(target, 'dist', 'assets');
+    await removeFiles(assetsOut);
+    await createDir(assetsOut);
+
+    for (const theme of themes) {
+        const themeId = theme['manifest'].id;
+        const assetsPath = resolvePath('src', 'assets', themeId);
+        const assetsFiles = await findFiles(assetsPath, ['png', 'svg']);
+
+        for (const file of assetsFiles) {
+            const { name } = path.parse(file);
+            const fileBuffer = toPNG(resolvePath(assetsPath, file));
+            const filePath = resolvePath(assetsOut, `stremio_${themeId}_${name}.png`);
+            await writeFile(filePath, fileBuffer);
+        }
+    }
 
     const variables = Object.keys(definition.variables);
     const keys = variables.map((key) => `        case ${camelCase(key)} = "${key}"`).join('\n');
